@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:url('https://i.postimg.cc/T1cg5QqN/Poppy-Papaver-spp-red-flowers.jpg') center center/cover no-repeat;
+    position:relative;
+}
+
+/* Romantic overlay */
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+}
+
+/* Center content */
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:10;
+    width:90%;
+    text-shadow:0 0 20px rgba(0,0,0,0.8);
+}
+
+.center h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.center p{
+    font-size:1.2rem;
+}
+
+/* Floating messages */
+.popup{
+    position:absolute;
+    color:white;
+    font-size:1rem;
+    padding:10px 18px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    animation:floatUp 12s linear infinite;
+    opacity:0;
+    z-index:5;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    90%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:25px;
+    animation:hearts 8s linear infinite;
+    opacity:0;
+}
+
+@keyframes hearts{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Music button */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:100;
+    border:none;
+    border-radius:50px;
+    padding:14px 22px;
+    font-size:16px;
+    cursor:pointer;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    backdrop-filter:blur(10px);
+}
+
+@media(max-width:768px){
+
+    .center h1{
+        font-size:2rem;
+    }
+
+    .center p{
+        font-size:1rem;
+    }
+
+    .popup{
+        font-size:0.85rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="https://initial-turquoise-luu6polb.edgeone.dev/Dave-Raindance-feat-Tems-Vistanaij.com_.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+
+<div class="center">
+    <h1>❤️ For You ❤️</h1>
+    <p>You are the most beautiful flower in my garden of memories.</p>
+</div>
+
+<!-- Floating Sweet Messages -->
+<div class="popup" style="left:5%;animation-delay:0s;">You are my sunshine ☀️</div>
+<div class="popup" style="left:20%;animation-delay:2s;">Thinking of you ❤️</div>
+<div class="popup" style="left:35%;animation-delay:4s;">You make me smile 😊</div>
+<div class="popup" style="left:50%;animation-delay:6s;">Forever and always 💕</div>
+<div class="popup" style="left:65%;animation-delay:8s;">My favorite person 🌹</div>
+<div class="popup" style="left:80%;animation-delay:10s;">I choose you every day ❤️</div>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:5%;animation-delay:0s;">❤️</div>
+<div class="heart" style="left:15%;animation-delay:2s;">❤️</div>
+<div class="heart" style="left:25%;animation-delay:4s;">❤️</div>
+<div class="heart" style="left:35%;animation-delay:6s;">❤️</div>
+<div class="heart" style="left:45%;animation-delay:8s;">❤️</div>
+<div class="heart" style="left:55%;animation-delay:1s;">❤️</div>
+<div class="heart" style="left:65%;animation-delay:3s;">❤️</div>
+<div class="heart" style="left:75%;animation-delay:5s;">❤️</div>
+<div class="heart" style="left:85%;animation-delay:7s;">❤️</div>
+<div class="heart" style="left:95%;animation-delay:9s;">❤️</div>
+
+<button class="music-btn" onclick="playMusic()">
+🎵 Play Music
+</button>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function playMusic(){
+    music.play();
+    document.querySelector(".music-btn").innerHTML = "❤️ Music Playing";
+}
+
+document.addEventListener("click", function(){
+    music.play().catch(()=>{});
+}, {once:true});
+
+/* Random popup messages */
+const messages = [
+"You're my favorite hello ❤️",
+"I miss you 💕",
+"You make life beautiful 🌹",
+"Always on my mind ❤️",
+"You are amazing 😊",
+"My heart chose you 💖",
+"Forever yours ❤️",
+"You light up my world ✨"
+];
+
+setInterval(()=>{
+    const msg=document.createElement("div");
+    msg.className="popup";
+    msg.innerText=messages[Math.floor(Math.random()*messages.length)];
+    msg.style.left=Math.random()*80+"%";
+    msg.style.animationDuration=(8+Math.random()*6)+"s";
+    document.body.appendChild(msg);
+
+    setTimeout(()=>{
+        msg.remove();
+    },14000);
+
+},2000);
+</script>
+
+</body>
+  </html>
